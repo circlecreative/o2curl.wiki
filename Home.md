@@ -30,9 +30,6 @@ Usage
 ```php
 use O2System\CURL;
 
-$headers = array("Accept" => "application/json");
-$content = array("foo" => "hello", "bar" => "world");
-
 $curl = new CURL;
 
 /*
@@ -45,7 +42,19 @@ $curl = new CURL;
  *
  * @return \O2System\CURL\Factory\Request
  */
-$response = $curl->post("http://domain.com/", 'request/json', $headers, $content);
+$response = $curl->post(
+    "http://domain.com/", // URL
+    'request/json',  // Path URI Segment
+    // Parameters
+    array(
+        "foo" => "hello", 
+        "bar" => "world"
+    ), 
+    // Headers
+    array(
+        "Accept" => "application/json"
+    )
+);
 
 $response->meta;        // HTTP Request Metadata
 $response->body;        // Parsed body
